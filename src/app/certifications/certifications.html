@@ -1,0 +1,13 @@
+<section class="certs-section">
+  <h2>Certificaciones (proceso)</h2>
+  @for (cert of certs; track cert.name) {
+    <div class="cert-item">
+      <span class="cert-icon">{{ cert.icon }}</span>
+      <div class="cert-info">
+        <span class="cert-name">{{ cert.name }}</span>
+        <span class="cert-issuer">{{ cert.issuer }}</span>
+      </div>
+      <span class="cert-year">{{ cert.year }}</span>
+    </div>
+  }
+</section>

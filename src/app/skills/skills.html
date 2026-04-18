@@ -1,0 +1,13 @@
+<section class="skills-section">
+  <h2>Habilidades</h2>
+  @for (group of skillGroups; track group.category) {
+    <div class="skill-group">
+      <h3><span class="group-icon">{{ group.icon }}</span> {{ group.category }}</h3>
+      <div class="skill-tags">
+        @for (skill of group.items; track skill) {
+          <span class="tag">{{ skill }}</span>
+        }
+      </div>
+    </div>
+  }
+</section>

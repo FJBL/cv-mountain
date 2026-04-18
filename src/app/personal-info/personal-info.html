@@ -1,0 +1,51 @@
+<div class="info-card">
+  <div class="birth-age">
+    <span class="label"><strong>{{ birthDate }}</strong></span>
+    <span>{{ age }} :)</span>
+  </div>
+
+  <section>
+    <h2>Sobre mí</h2>
+    <p>{{ about }}</p>
+  </section>
+
+  <section>
+    <h3>Preparación</h3>
+    <ul>
+      @for (item of preparation; track item) {
+        <li>{{ item }}</li>
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h3>Idiomas</h3>
+    <ul>
+      @for (lang of languages; track lang.name) {
+        <li>{{ lang.flag }} {{ lang.name }}</li>
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h3>Equipamiento</h3>
+    <ul>
+      @for (eq of equipment; track eq.name) {
+        <li>{{ eq.icon }} {{ eq.name }}</li>
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h3>Contacto</h3>
+    <ul class="contact-list">
+      @for (c of contact; track c.value) {
+        <li>
+          <span class="contact-emoji">{{ c.emoji }}</span>
+          <span class="icon material-icons">{{ c.icon }}:</span>
+          {{ c.value }}
+        </li>
+      }
+    </ul>
+  </section>
+</div>

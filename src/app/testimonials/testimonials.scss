@@ -1,0 +1,95 @@
+.testimonials-section {
+  margin: 2rem;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f1f8e9 0%, #e8f5e9 100%);
+  border-radius: 14px;
+  box-shadow: 0 3px 18px rgba(150, 210, 190, 0.1);
+
+  h2 {
+    color: #31708f;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .testimonial-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.5rem 1.2rem 1.2rem;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    position: relative;
+    border-top: 3px solid #66bb6a;
+    transition: transform 0.2s, box-shadow 0.2s;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 24px rgba(102, 187, 106, 0.18);
+    }
+
+    .quote-mark {
+      position: absolute;
+      top: -0.2rem;
+      left: 1rem;
+      font-size: 4rem;
+      color: #a5d6a7;
+      line-height: 1;
+      font-family: Georgia, serif;
+    }
+
+    .quote {
+      font-size: 0.92rem;
+      color: #444;
+      line-height: 1.6;
+      margin-top: 1.5rem;
+      margin-bottom: 1.2rem;
+      font-style: italic;
+    }
+
+    .author-row {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+
+      .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #2e7d32, #66bb6a);
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .avatar-img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #66bb6a;
+        flex-shrink: 0;
+      }
+
+      .author-name {
+        display: block;
+        font-weight: 700;
+        font-size: 0.9rem;
+        color: #222;
+      }
+
+      .author-role {
+        display: block;
+        font-size: 0.75rem;
+        color: #777;
+      }
+    }
+  }
+}

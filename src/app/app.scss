@@ -1,0 +1,27 @@
+.app-layout {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2rem;
+
+  aside {
+    flex: 0 0 320px;
+    min-width: 280px;
+  }
+  .main-content {
+    flex: 1;
+    max-width: 680px;
+  }
+}
+
+@media (max-width: 900px) {
+  .app-layout {
+    flex-direction: column;
+    aside {
+      min-width: unset;
+    }
+    .main-content {
+      max-width: unset;
+    }
+  }
+}

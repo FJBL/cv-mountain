@@ -1,0 +1,39 @@
+.info-card {
+  background: #f7faf7;
+  border-left: 5px solid #a5d6a7;
+  padding: 2rem 1.2rem 1.2rem 1.8rem;
+  border-radius: 14px;
+  box-shadow: 0 4px 32px rgba(140,190,145,0.07);
+
+  .birth-age {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    color: #222;
+    .label { color:#31708f;}
+    span:not(:last-child) { margin-right: 1rem; }
+  }
+  h2, h3 {
+    margin: 1.2rem 0 .6rem 0;
+    color: #388e3c;
+  }
+  ul { padding-left: 20px; }
+  .contact-list {
+    list-style: none;
+    padding: 0;
+    li {
+      display: flex;
+      align-items: center;
+      margin-bottom: .4rem;
+      .icon {
+        font-size: 1.1rem;
+        margin-right: 4px;
+        color: #388e3c;
+      }
+      .contact-emoji {
+        font-size: 1.1rem;
+        margin-right: 2px;
+      }
+    }
+  }
+}

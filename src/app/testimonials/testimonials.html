@@ -1,0 +1,22 @@
+<section class="testimonials-section">
+  <h2>Testimonios</h2>
+  <div class="testimonials-grid">
+    @for (t of testimonials; track t.author) {
+      <div class="testimonial-card">
+        <span class="quote-mark">"</span>
+        <p class="quote">{{ t.quote }}</p>
+        <div class="author-row">
+          @if (t.image) {
+            <img class="avatar-img" [src]="t.image" [alt]="t.author" />
+          } @else {
+            <div class="avatar">{{ t.initials }}</div>
+          }
+          <div>
+            <span class="author-name">{{ t.author }}</span>
+            <span class="author-role">{{ t.role }}</span>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

@@ -1,5 +1,4 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
 import { Experience } from './experience/experience';
 import { Skills } from './skills/skills';
 import { PersonalInfo } from './personal-info/personal-info';
@@ -11,7 +10,7 @@ import { Testimonials } from './testimonials/testimonials';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Experience, Skills, PersonalInfo, ProfileHeader, Stats, Certifications, Expeditions, Testimonials],
+  imports: [ Experience, Skills, PersonalInfo, ProfileHeader, Stats, Certifications, Expeditions, Testimonials],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })

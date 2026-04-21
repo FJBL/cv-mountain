@@ -1,22 +1,15 @@
-import { Component } from '@angular/core';
-
-interface Expedition {
-  year: string;
-  title: string;
-  altitude: string;
-  description: string;
-  role: string;
-  badge: string;
-}
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Expedition } from '../shared/models';
 
 @Component({
   selector: 'app-expeditions',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [],
   templateUrl: './expeditions.html',
   styleUrl: './expeditions.scss',
 })
 export class Expeditions {
-  expeditions: Expedition[] = [
+  readonly expeditions: Expedition[] = [
      {
       year: '2025',
       title: 'La Malinche',

@@ -1,9 +1,120 @@
+@use '../../styles/variables' as v;
+
 .expeditions-section {
-  margin: 2rem 0;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 3px 18px rgba(150, 210, 190, 0.13);
-  padding: 2rem;
+  margin: v.$spacing-2xl 0;
+  background: v.$color-white;
+  border-radius: v.$radius-card;
+  box-shadow: v.$shadow-card;
+  padding: v.$spacing-2xl;
+
+  h2 {
+    color: v.$color-text-link;
+    margin-bottom: v.$spacing-xl;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 2.5rem;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: v.$spacing-md;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, v.$color-primary, v.$color-primary-pale);
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1.8rem;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      .timeline-dot {
+        position: absolute;
+        left: -2rem;
+        top: 0;
+        width: 2rem;
+        height: 2rem;
+        background: v.$color-white;
+        border: 2px solid v.$color-primary;
+        border-radius: v.$radius-circle;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: v.$font-size-md;
+        box-shadow: 0 2px 8px rgba(46, 125, 50, 0.2);
+      }
+
+      .timeline-content {
+        background: v.$color-bg-yellow;
+        border-radius: v.$radius-inner;
+        padding: v.$spacing-md v.$spacing-lg;
+        border-left: 3px solid v.$color-primary-light;
+        transition: box-shadow v.$transition-normal;
+
+        &:hover {
+          box-shadow: v.$shadow-card-hover;
+        }
+
+        .timeline-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: v.$spacing-sm;
+
+          h3 {
+            margin: 0;
+            color: #1b5e20;
+            font-size: v.$font-size-md;
+          }
+
+          .altitude-badge {
+            background: linear-gradient(135deg, v.$color-primary, v.$color-primary-mid);
+            color: v.$color-white;
+            font-size: v.$font-size-xs;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: v.$radius-pill;
+          }
+        }
+
+        .description {
+          margin: v.$spacing-sm 0 0.6rem;
+          font-size: v.$font-size-base;
+          color: v.$color-text-secondary;
+        }
+
+        .timeline-footer {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+
+          .role {
+            font-size: v.$font-size-sm;
+            color: v.$color-primary-mid;
+            font-weight: 600;
+            background: v.$color-bg-green;
+            padding: 2px 10px;
+            border-radius: v.$radius-pill;
+          }
+
+          .year {
+            font-size: v.$font-size-sm;
+            color: #999;
+            font-weight: 600;
+          }
+        }
+      }
+    }
+  }
+}
 
   h2 {
     color: #31708f;
@@ -112,4 +223,4 @@
       }
     }
   }
-}
+

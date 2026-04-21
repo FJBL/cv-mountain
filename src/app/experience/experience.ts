@@ -1,19 +1,15 @@
-import { Component } from '@angular/core';
-
-interface ExperienceGroup {
-  title: string;
-  description?: string;
-  items?: string[];
-}
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ExperienceGroup } from '../shared/models';
 
 @Component({
   selector: 'app-experience',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [],
   templateUrl: './experience.html',
   styleUrl: './experience.scss',
 })
 export class Experience {
-  groups: ExperienceGroup[] = [
+  readonly groups: ExperienceGroup[] = [
     {
       title: 'Cumbres de Alta y Media Montaña',
       items: [

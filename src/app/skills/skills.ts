@@ -1,19 +1,15 @@
-import { Component } from '@angular/core';
-
-interface SkillGroup {
-  category: string;
-  icon: string;
-  items: string[];
-}
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { SkillGroup } from '../shared/models';
 
 @Component({
   selector: 'app-skills',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [],
   templateUrl: './skills.html',
   styleUrl: './skills.scss',
 })
 export class Skills {
-  skillGroups: SkillGroup[] = [
+  readonly skillGroups: SkillGroup[] = [
     {
       category: 'Técnicas de montaña',
       icon: '🧗',

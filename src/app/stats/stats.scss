@@ -1,12 +1,14 @@
+@use '../../styles/variables' as v;
+
 .stats-banner {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0;
-  background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+  background: linear-gradient(135deg, v.$color-primary 0%, #1b5e20 100%);
   border-radius: 14px;
-  margin: 1.5rem 2rem 0 2rem;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+  margin: v.$spacing-xl v.$spacing-2xl 0 v.$spacing-2xl;
+  box-shadow: v.$shadow-dark;
   overflow: hidden;
 
   .stat-item {
@@ -15,9 +17,9 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 1.4rem 1rem;
+    padding: 1.4rem v.$spacing-md;
     border-right: 1px solid rgba(255, 255, 255, 0.12);
-    transition: background 0.2s;
+    transition: background v.$transition-normal;
 
     &:last-child {
       border-right: none;
@@ -29,34 +31,36 @@
 
     .stat-icon {
       font-size: 1.6rem;
-      margin-bottom: 0.3rem;
+      margin-bottom: v.$spacing-xs;
     }
 
     .stat-value {
-      font-size: 1.8rem;
+      font-size: v.$font-size-2xl;
       font-weight: 700;
-      color: #fff;
+      color: v.$color-white;
       line-height: 1.1;
     }
 
     .stat-label {
-      font-size: 0.78rem;
-      color: #a5d6a7;
+      font-size: v.$font-size-xs;
+      color: v.$color-primary-pale;
       text-align: center;
-      margin-top: 0.25rem;
+      margin-top: v.$spacing-xs;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: v.$bp-tablet) {
   .stats-banner {
-    margin: 1rem 1rem 0 1rem;
+    margin: v.$spacing-md v.$spacing-md 0 v.$spacing-md;
     .stat-item {
       flex: 1 1 100px;
-      padding: 1rem 0.5rem;
+      padding: v.$spacing-md v.$spacing-sm;
       .stat-value { font-size: 1.4rem; }
     }
   }
 }
+  
+

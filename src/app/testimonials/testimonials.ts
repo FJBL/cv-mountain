@@ -1,21 +1,15 @@
-import { Component } from '@angular/core';
-
-interface Testimonial {
-  quote: string;
-  author: string;
-  role: string;
-  initials: string;
-  image?: string;
-}
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Testimonial } from '../shared/models';
 
 @Component({
   selector: 'app-testimonials',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [],
   templateUrl: './testimonials.html',
   styleUrl: './testimonials.scss',
 })
 export class Testimonials {
-  testimonials: Testimonial[] = [
+  readonly testimonials: Testimonial[] = [
     {
       quote:
         'Demostró un dominio excepcional del terreno y una comunicación clara en todo momento. Gracias a el llegamos a la cumbre con confianza y seguridad.',

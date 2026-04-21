@@ -1,8 +1,8 @@
-<section class="expeditions-section">
+<section class="expeditions-section" aria-label="Expediciones destacadas">
   <h2>Expediciones Destacadas</h2>
-  <div class="timeline">
+  <ul class="timeline">
     @for (exp of expeditions; track exp.title) {
-      <div class="timeline-item">
+      <li class="timeline-item">
         <div class="timeline-dot">{{ exp.badge }}</div>
         <div class="timeline-content">
           <div class="timeline-header">
@@ -15,7 +15,7 @@
             <span class="year">{{ exp.year }}</span>
           </div>
         </div>
-      </div>
+      </li>
     }
-  </div>
+  </ul>
 </section>

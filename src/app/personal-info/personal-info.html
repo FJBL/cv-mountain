@@ -1,7 +1,7 @@
 <div class="info-card">
-  <div class="birth-age">
-    <span class="label"><strong>{{ birthDate }}</strong></span>
-    <span>{{ age }} :)</span>
+  <div class="profile-intro">
+    <span class="label"><strong>{{ name }}</strong></span>
+    <span>{{ title }} :)</span>
   </div>
 
   <section>
@@ -31,7 +31,7 @@
     <h3>Equipamiento</h3>
     <ul>
       @for (eq of equipment; track eq.name) {
-        <li>{{ eq.icon }} {{ eq.name }}</li>
+        <li>{{ eq.emoji }} {{ eq.name }}</li>
       }
     </ul>
   </section>
@@ -41,9 +41,8 @@
     <ul class="contact-list">
       @for (c of contact; track c.value) {
         <li>
-          <span class="contact-emoji">{{ c.emoji }}</span>
-          <span class="icon material-icons">{{ c.icon }}:</span>
-          {{ c.value }}
+          <span class="contact-emoji" aria-hidden="true">{{ c.emoji }}</span>
+          <a [href]="c.href">{{ c.value }}</a>
         </li>
       }
     </ul>

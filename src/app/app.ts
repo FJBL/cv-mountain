@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { Experience } from './experience/experience';
 import { Skills } from './skills/skills';
 import { PersonalInfo } from './personal-info/personal-info';
@@ -10,10 +10,9 @@ import { Testimonials } from './testimonials/testimonials';
 
 @Component({
   selector: 'app-root',
-  imports: [ Experience, Skills, PersonalInfo, ProfileHeader, Stats, Certifications, Expeditions, Testimonials],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [Experience, Skills, PersonalInfo, ProfileHeader, Stats, Certifications, Expeditions, Testimonials],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
-export class App {
-  protected readonly title = signal('cv-mountain');
-}
+export class App {}

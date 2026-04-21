@@ -1,30 +1,32 @@
+@use '../../styles/variables' as v;
+
 .testimonials-section {
-  margin: 2rem;
-  padding: 2rem;
-  background: linear-gradient(135deg, #f1f8e9 0%, #e8f5e9 100%);
+  margin: v.$spacing-2xl;
+  padding: v.$spacing-2xl;
+  background: linear-gradient(135deg, #f1f8e9 0%, v.$color-bg-green 100%);
   border-radius: 14px;
-  box-shadow: 0 3px 18px rgba(150, 210, 190, 0.1);
+  box-shadow: v.$shadow-card;
 
   h2 {
-    color: #31708f;
-    margin-bottom: 1.5rem;
+    color: v.$color-text-link;
+    margin-bottom: v.$spacing-xl;
     text-align: center;
   }
 
   .testimonials-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.5rem;
+    gap: v.$spacing-xl;
   }
 
   .testimonial-card {
-    background: #fff;
-    border-radius: 12px;
-    padding: 1.5rem 1.2rem 1.2rem;
+    background: v.$color-white;
+    border-radius: v.$radius-card;
+    padding: v.$spacing-xl v.$spacing-lg v.$spacing-lg;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
     position: relative;
-    border-top: 3px solid #66bb6a;
-    transition: transform 0.2s, box-shadow 0.2s;
+    border-top: 3px solid v.$color-primary-light;
+    transition: transform v.$transition-normal, box-shadow v.$transition-normal;
 
     &:hover {
       transform: translateY(-3px);
@@ -34,9 +36,9 @@
     .quote-mark {
       position: absolute;
       top: -0.2rem;
-      left: 1rem;
+      left: v.$spacing-md;
       font-size: 4rem;
-      color: #a5d6a7;
+      color: v.$color-primary-pale;
       line-height: 1;
       font-family: Georgia, serif;
     }
@@ -45,8 +47,8 @@
       font-size: 0.92rem;
       color: #444;
       line-height: 1.6;
-      margin-top: 1.5rem;
-      margin-bottom: 1.2rem;
+      margin-top: v.$spacing-xl;
+      margin-bottom: v.$spacing-lg;
       font-style: italic;
     }
 
@@ -58,11 +60,11 @@
       .avatar {
         width: 40px;
         height: 40px;
-        border-radius: 50%;
-        background: linear-gradient(135deg, #2e7d32, #66bb6a);
-        color: #fff;
+        border-radius: v.$radius-circle;
+        background: linear-gradient(135deg, v.$color-primary, v.$color-primary-light);
+        color: v.$color-white;
         font-weight: 700;
-        font-size: 0.85rem;
+        font-size: v.$font-size-sm;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -72,23 +74,23 @@
       .avatar-img {
         width: 40px;
         height: 40px;
-        border-radius: 50%;
+        border-radius: v.$radius-circle;
         object-fit: cover;
-        border: 2px solid #66bb6a;
+        border: 2px solid v.$color-primary-light;
         flex-shrink: 0;
       }
 
       .author-name {
         display: block;
         font-weight: 700;
-        font-size: 0.9rem;
-        color: #222;
+        font-size: v.$font-size-base;
+        color: v.$color-text-primary;
       }
 
       .author-role {
         display: block;
-        font-size: 0.75rem;
-        color: #777;
+        font-size: v.$font-size-xs;
+        color: v.$color-text-muted;
       }
     }
   }

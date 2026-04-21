@@ -1,52 +1,38 @@
-import { Component } from '@angular/core';
-
-interface Certification {
-  name: string;
-  issuer: string;
-  year: number;
-  icon: string;
-}
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Certification } from '../shared/models';
 
 @Component({
   selector: 'app-certifications',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [],
   templateUrl: './certifications.html',
   styleUrl: './certifications.scss',
 })
 export class Certifications {
-  certs: Certification[] = [
+  readonly certs: Certification[] = [
     {
       name: 'Wilderness First Aid',
-      issuer: 'Primeros auxilios en áreas agrestes',
+      organization: 'Primeros auxilios en áreas agrestes',
       year: 2026,
       icon: '🩺',
     },
     {
       name: 'DC3',
-      issuer: 'Primeros auxilios en zonas agrestes',
+      organization: 'Primeros auxilios en zonas agrestes',
       year: 2026,
       icon: '🏥',
     },
     {
       name: 'Primer Respondiente',
-      issuer: 'NAEMT',
+      organization: 'NAEMT',
       year: 2026,
       icon: '🚑',
     },
     {
       name: 'Actualización Primer Respondiente',
-      issuer: 'NAEMT',
+      organization: 'NAEMT',
       year: 2026,
       icon: '🔄',
     },
-   
   ];
 }
-
-/**
- {
-      name: 'Escalada Deportiva y Multilargos',
-      issuer: 'Constancia oficial',
-      year: 2023,
-      icon: '🧗',
-    }, */

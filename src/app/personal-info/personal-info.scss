@@ -1,21 +1,23 @@
-.info-card {
-  background: #f7faf7;
-  border-left: 5px solid #a5d6a7;
-  padding: 2rem 1.2rem 1.2rem 1.8rem;
-  border-radius: 14px;
-  box-shadow: 0 4px 32px rgba(140,190,145,0.07);
+@use '../../styles/variables' as v;
 
-  .birth-age {
-    font-size: 1rem;
+.info-card {
+  background: v.$color-bg-light;
+  border-left: 5px solid v.$color-primary-pale;
+  padding: v.$spacing-2xl v.$spacing-lg v.$spacing-lg 1.8rem;
+  border-radius: 14px;
+  box-shadow: 0 4px 32px rgba(140, 190, 145, 0.07);
+
+  .profile-intro {
+    font-size: v.$font-size-md;
     font-weight: 600;
-    margin-bottom: 1.2rem;
-    color: #222;
-    .label { color:#31708f;}
-    span:not(:last-child) { margin-right: 1rem; }
+    margin-bottom: v.$spacing-lg;
+    color: v.$color-text-primary;
+    .label { color: v.$color-text-link; }
+    span:not(:last-child) { margin-right: v.$spacing-md; }
   }
   h2, h3 {
-    margin: 1.2rem 0 .6rem 0;
-    color: #388e3c;
+    margin: v.$spacing-lg 0 0.6rem 0;
+    color: v.$color-primary-mid;
   }
   ul { padding-left: 20px; }
   .contact-list {
@@ -24,16 +26,34 @@
     li {
       display: flex;
       align-items: center;
-      margin-bottom: .4rem;
-      .icon {
-        font-size: 1.1rem;
-        margin-right: 4px;
-        color: #388e3c;
-      }
+      margin-bottom: 0.4rem;
       .contact-emoji {
-        font-size: 1.1rem;
-        margin-right: 2px;
+        font-size: v.$font-size-lg;
+        margin-right: v.$spacing-xs;
       }
+      a {
+        color: v.$color-text-link;
+        text-decoration: none;
+        &:hover, &:focus { text-decoration: underline; }
+      }
+    }
+  }
+}
+
+@media (max-width: v.$bp-mobile) {
+  .info-card {
+    padding: v.$spacing-xl v.$spacing-md v.$spacing-md v.$spacing-lg;
+
+    .profile-intro {
+      font-size: v.$font-size-base;
+    }
+
+    h2, h3 {
+      font-size: v.$font-size-md;
+    }
+
+    ul {
+      padding-left: 15px;
     }
   }
 }

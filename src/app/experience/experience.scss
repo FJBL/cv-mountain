@@ -1,21 +1,23 @@
+@use '../../styles/variables' as v;
+
 .experience-section {
-  margin: 2rem 0;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 3px 18px rgba(150,210,190,0.13);
-  padding: 2rem;
+  margin: v.$spacing-2xl 0;
+  background: v.$color-white;
+  border-radius: v.$radius-card;
+  box-shadow: v.$shadow-card;
+  padding: v.$spacing-2xl;
 
   h2 {
-    color: #31708f;
-    margin-bottom: 1.2rem;
+    color: v.$color-text-link;
+    margin-bottom: v.$spacing-lg;
   }
   h3 {
     color: #428e65;
-    margin-top: 1rem;
+    margin-top: v.$spacing-md;
   }
   ul {
-    margin-left: 1.2rem;
-    margin-bottom: 0.5rem;
+    margin-left: v.$spacing-lg;
+    margin-bottom: v.$spacing-sm;
   }
   p {
     font-size: 1.05rem;

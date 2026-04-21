@@ -1,13 +1,15 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { StatItem } from '../shared/models';
 
 @Component({
   selector: 'app-stats',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [],
   templateUrl: './stats.html',
   styleUrl: './stats.scss',
 })
 export class Stats {
-  stats = [
+  readonly stats: StatItem[] = [
     { value: '4+', label: 'Años de experiencia', icon: '⛰️' },
     { value: '8+', label: 'Cumbres destacadas', icon: '🏔️' },
     { value: '5,636m', label: 'Altitud máxima', icon: '📍' },

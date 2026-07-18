@@ -1,27 +1,66 @@
 @use '../../styles/variables' as v;
 
+// ── Ken Burns slideshow ────────────────────────────────────────────────────────
+// 5 images × 5s each = 25s cycle. 1s fade-in, 3s hold, 1s fade-out.
+@keyframes kenBurns {
+  0%   { opacity: 0; transform: scale(1.08); }
+  4%   { opacity: 1; transform: scale(1.08); }
+  20%  { opacity: 1; transform: scale(1.0);  }
+  24%  { opacity: 0; transform: scale(1.0);  }
+  100% { opacity: 0; transform: scale(1.08); }
+}
+
 .header {
   position: relative;
   height: 280px;
   margin-bottom: 70px;
 
-  .bg-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: brightness(65%);
+  // ── Slideshow ────────────────────────────────────────────────────────────
+  .slideshow {
     position: absolute;
-    top: 0; left: 0;
+    inset: 0;
     z-index: 0;
+    overflow: hidden;
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      animation: kenBurns 25s ease-in-out infinite;
+      will-change: opacity, transform;
+
+      &:nth-child(1) { animation-delay:  0s; }
+      &:nth-child(2) { animation-delay:  5s; }
+      &:nth-child(3) { animation-delay: 10s; }
+      &:nth-child(4) { animation-delay: 15s; }
+      &:nth-child(5) { animation-delay: 20s; }
+    }
   }
 
+  // ── Gradient overlay ─────────────────────────────────────────────────────
+  .header-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.10)  0%,
+      rgba(0, 0, 0, 0.20) 45%,
+      rgba(0, 20, 10, 0.70) 100%
+    );
+  }
+
+  // ── Profile data ─────────────────────────────────────────────────────────
   .profile-data {
     display: flex;
     align-items: flex-end;
     position: absolute;
     left: v.$spacing-2xl;
     bottom: -60px;
-    z-index: 1;
+    z-index: 2;
 
     .profile-img {
       width: 135px;
@@ -33,23 +72,25 @@
       margin-right: v.$spacing-xl;
       box-shadow: v.$shadow-sm;
     }
+
     h1 {
       color: v.$color-white;
       font-size: v.$font-size-h1;
       margin: 0;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8), 0 1px 3px rgba(0, 0, 0, 0.9);
+
       .lastname {
         font-weight: 200;
         letter-spacing: 2px;
       }
     }
+
     .subtitle {
       display: block;
-      color: #001f5b;
+      color: v.$color-primary;
       font-size: v.$font-size-xl;
       margin-top: v.$spacing-xs;
       letter-spacing: 1px;
-      text-shadow: 0 2px 8px rgba(56, 142, 60, 0.8), 0 1px 4px rgba(46, 125, 50, 0.9);
     }
   }
 }
@@ -57,11 +98,14 @@
 @media (max-width: v.$bp-tablet) {
   .header {
     height: 180px;
+
     .profile-data {
-      left: v.$spacing-md; bottom: -50px;
-      .profile-img { width: 90px; height: 90px;}
-      h1 { font-size: 1.5rem;}
-      .subtitle { font-size: v.$font-size-md;}
+      left: v.$spacing-md;
+      bottom: -50px;
+
+      .profile-img { width: 90px; height: 90px; }
+      h1             { font-size: 1.5rem; }
+      .subtitle      { font-size: v.$font-size-md; }
     }
   }
 }

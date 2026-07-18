@@ -13,7 +13,7 @@ export class Certifications {
     {
       name: 'Wilderness First Aid',
       organization: 'Primeros auxilios en áreas agrestes',
-      year: 2026,
+      year: 2025,
       icon: '🩺',
     },
     {
@@ -23,13 +23,13 @@ export class Certifications {
       icon: '🏥',
     },
     {
-      name: 'Primer Respondiente',
+      name: 'Primer Respondiente (proceso)',
       organization: 'NAEMT',
       year: 2026,
       icon: '🚑',
     },
     {
-      name: 'Actualización Primer Respondiente',
+      name: 'Actualización Primer Respondiente (proceso)',
       organization: 'NAEMT',
       year: 2026,
       icon: '🔄',

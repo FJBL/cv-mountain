@@ -1,11 +1,19 @@
 <header class="header" role="banner" aria-label="Encabezado de perfil">
-  <img src="assets/montaña.jpg" alt="" class="bg-img" aria-hidden="true" />
+
+  <div class="slideshow" aria-hidden="true">
+    @for (slide of slides; track slide) {
+      <img [src]="slide" alt="" class="slide" />
+    }
+  </div>
+
+  <div class="header-overlay" aria-hidden="true"></div>
 
   <div class="profile-data">
     <img src="assets/perfil.jpg" alt="Foto de perfil de FJesus" class="profile-img" loading="eager" />
     <div>
       <h1>FJesus <span class="lastname">(Yisus)</span></h1>
-      <h3 class="subtitle">Guía de montaña | SR. Software Engineer</h3>
+      <h3 class="subtitle">Guía de montaña | Sr. Software Engineer</h3>
     </div>
   </div>
+
 </header>
